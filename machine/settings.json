@@ -1,0 +1,95 @@
+{
+  "cleanupPeriodDays": 180,
+  "model": "sonnet",
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/plugins/marketplaces/fluid-movement/machine/statusline.sh"
+  },
+  "enabledPlugins": {
+    "clangd-lsp@claude-plugins-official": true,
+    "gopls-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "swift-lsp@claude-plugins-official": true,
+    "prep@prep": true,
+    "prep-flow@fluid-movement": true,
+    "awake@fluid-movement": true
+  },
+  "extraKnownMarketplaces": {
+    "prep": {
+      "source": {
+        "source": "github",
+        "repo": "fluid-movement/prep"
+      }
+    },
+    "fluid-movement": {
+      "source": {
+        "source": "github",
+        "repo": "fluid-movement/claude-plugin"
+      },
+      "autoUpdate": true
+    }
+  },
+  "spinnerVerbs": {
+    "mode": "replace",
+    "verbs": [
+      "+++ Out Of Cheese Error +++",
+      "+++ Redo From Start +++",
+      "+++ Divide By Cucumber Error +++",
+      "Calculating with Hex",
+      "Hex is moving ants about",
+      "Feeding Hex a banana",
+      "Building a bigger Hex",
+      "Spooling the Anthill Inside",
+      "Following the Luggage",
+      "Walking through Ankh-Morpork",
+      "Swimming in the Ankh",
+      "Dredging the Ankh",
+      "Scheming with Lord Vetinari",
+      "Tapping fingertips together",
+      "Dining at Unseen University",
+      "Ook!",
+      "Shelving in L-space",
+      "Borrowing from the Librarian",
+      "Headology-ing",
+      "Singing The Hedgehog Song",
+      "Consulting the Lancre Coven",
+      "Borrowing",
+      "Stealing sheep",
+      "Nae king! Nae quin! Nae laird! Nae master!",
+      "Patrolling with Sam Vimes",
+      "Reading 'Where's My Cow?'",
+      "Applying the Vimes Boots Theory",
+      "Establishing Nobby Nobbs is human",
+      "Seeking the Light Fantastic",
+      "Casting the Eighth Spell",
+      "Speaking in SMALL CAPS",
+      "Riding Binky",
+      "Considering Susan's poker",
+      "Squeak!",
+      "Crivens!",
+      "Fixing the Post Office",
+      "The truth shall make ye fret",
+      "GNU PTerry",
+      "Selling sausages inna bun",
+      "Drinking at the Mended Drum",
+      "Pestering the Fool's Guild",
+      "Consulting the Guild of Assassins",
+      "Believing in the little lies",
+      "Visiting Uberwald",
+      "Playing chess against Vetinary",
+      "Millennium hand and shrimp!",
+      "Bugrit!",
+      "I aten't dead",
+      "Sin is when you treat people as things",
+      "Real stupidity beats artificial intelligence every time",
+      "Million-to-one chances crop up nine times out of ten",
+      "There's no justice. There's just me.",
+      "Waily waily waily!",
+      "Nunc id vides, nunc ne vides",
+      "Wizzard"
+    ]
+  },
+  "tui": "fullscreen",
+  "theme": "dark",
+  "agentPushNotifEnabled": true
+}

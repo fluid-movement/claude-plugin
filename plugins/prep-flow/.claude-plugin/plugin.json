@@ -1,0 +1,6 @@
+{
+  "name": "prep-flow",
+  "description": "Shape, review and implement prep issues: the shape, design-iteration and orchestrate skills, plus the model routing rules they rely on.",
+  "author": { "name": "fluid-movement" },
+  "repository": "https://github.com/fluid-movement/claude-plugin"
+}

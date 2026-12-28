@@ -1,0 +1,153 @@
+#!/bin/bash
+# Single entry point for keeping the Mac awake, so every caffeinate we start is
+# tracked and can be listed or released by hand.
+#
+#   awake start [id]     hold the Mac awake under <id> (hooks: session id from stdin)
+#   awake stop [id]      release the lock held under <id>
+#   awake run [id] -- <command...>
+#                        run <command>, holding the Mac awake exactly as long as it runs
+#                        (default id: run-<command name>-<pid>)
+#   awake watch <pid> [id]
+#                        hold the Mac awake until an already-running process exits
+#   awake status         list tracked locks and any other caffeinate processes
+#   awake release <id>   release one lock (same as stop)
+#   awake release --all  release every tracked lock and kill untracked caffeinates
+#                        (Claude Code's own short-lived ones are left alone)
+#
+# Each lock is a file "<id>.lock" holding "<pid> <expiry epoch>", or for run/watch
+# "<pid> watch <watched pid>": those use caffeinate -w, which ends by itself when the
+# watched process exits, so they need no time cap.
+set -u
+[ "$(uname)" = Darwin ] || exit 0  # caffeinate exists only on macOS
+dir="$(getconf DARWIN_USER_TEMP_DIR)claude-awake"
+cap=${AWAKE_CAP:-14400}  # 4h, so a lock whose release never runs can't pin the Mac forever
+
+# Hooks pipe JSON on stdin; take the session id from it when no id is given.
+lock_id() {
+  if [ -n "${1:-}" ]; then echo "$1"; return; fi
+  if [ ! -t 0 ]; then
+    sed -n 's/.*"session_id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1
+  fi
+}
+
+# True if <pid> is still a caffeinate process (guards against pid reuse).
+is_caffeinate() { [ "$(ps -o comm= -p "$1" 2>/dev/null)" = "caffeinate" ]; }
+
+release() {
+  local f="$dir/$1.lock" pid
+  [ -f "$f" ] || return 0
+  read -r pid _ < "$f"
+  is_caffeinate "$pid" && kill "$pid" 2>/dev/null
+  rm -f "$f"
+}
+
+fmt_secs() { printf '%dh%02dm' $(($1 / 3600)) $(($1 % 3600 / 60)); }
+
+status() {
+  local now tracked="" f id pid exp wpid state
+  now=$(date +%s)
+  echo "Tracked locks:"
+  for f in "$dir"/*.lock; do
+    [ -e "$f" ] || { echo "  (none)"; break; }
+    id=$(basename "$f" .lock)
+    read -r pid exp wpid < "$f"
+    if is_caffeinate "$pid" && [ "$exp" = watch ]; then
+      state="active, until pid $wpid exits ($(ps -o comm= -p "$wpid" 2>/dev/null | xargs basename 2>/dev/null))"
+      tracked="$tracked $pid "
+    elif is_caffeinate "$pid"; then
+      state="active, $(fmt_secs $((exp - now))) left"
+      tracked="$tracked $pid "
+    else
+      state="stale (process gone), removing"
+      rm -f "$f"
+    fi
+    printf '  %-38s pid %-7s %s\n' "$id" "$pid" "$state"
+  done
+
+  echo "Untracked caffeinate processes:"
+  local found=0 ppid owner
+  for pid in $(pgrep -x caffeinate); do
+    case "$tracked" in *" $pid "*) continue ;; esac
+    found=1
+    ppid=$(ps -o ppid= -p "$pid" | tr -d ' ')
+    if [ "$(ps -o comm= -p "$ppid" 2>/dev/null)" = "claude" ]; then
+      owner="claude built-in (short-lived, ends with its session)"
+    else
+      owner="other: $(ps -o command= -p "$pid")"
+    fi
+    printf '  pid %-7s up %-10s %s\n' "$pid" "$(ps -o etime= -p "$pid" | tr -d ' ')" "$owner"
+  done
+  [ $found = 1 ] || echo "  (none)"
+
+  echo "System sleep blocked by anything (pmset): $(
+    pmset -g assertions | awk '$1 == "PreventUserIdleSystemSleep" { print ($2 ? "yes" : "no"); exit }')"
+}
+
+release_all() {
+  local f pid ppid
+  for f in "$dir"/*.lock; do
+    [ -e "$f" ] && release "$(basename "$f" .lock)"
+  done
+  for pid in $(pgrep -x caffeinate); do
+    ppid=$(ps -o ppid= -p "$pid" | tr -d ' ')
+    [ "$(ps -o comm= -p "$ppid" 2>/dev/null)" = "claude" ] && continue
+    kill "$pid" 2>/dev/null && echo "killed untracked caffeinate $pid"
+  done
+}
+
+mkdir -p "$dir"
+cmd=${1:-status}
+shift || true
+case "$cmd" in
+  start)
+    id=$(lock_id "${1:-}")
+    id=${id:-unknown}
+    # Already holding with plenty of time left (e.g. a per-tool-call renewal): nothing to do.
+    if [ -f "$dir/$id.lock" ]; then
+      read -r pid exp _ < "$dir/$id.lock"
+      if is_caffeinate "$pid" && [ "$exp" != watch ] && [ $((exp - $(date +%s))) -gt $((cap / 2)) ]; then exit 0; fi
+    fi
+    release "$id"
+    # -i: block idle system sleep, so the agent keeps running. The display may
+    # still dim and sleep; only the Mac itself stays alive.
+    nohup caffeinate -i -t "$cap" >/dev/null 2>&1 &
+    echo "$! $(($(date +%s) + cap))" > "$dir/$id.lock"
+    ;;
+  run)
+    id=""
+    if [ "${1:-}" != "--" ]; then id=${1:-}; shift || true; fi
+    [ "${1:-}" = "--" ] && shift
+    [ $# -gt 0 ] || { echo "usage: awake run [id] -- <command...>" >&2; exit 1; }
+    id=${id:-run-$(basename "$1")-$$}
+    release "$id"
+    # Watch our own pid: exec below keeps it, so caffeinate ends when the command does,
+    # however it ends (exit, crash, Ctrl-C, kill).
+    nohup caffeinate -i -w $$ >/dev/null 2>&1 &
+    echo "$! watch $$" > "$dir/$id.lock"
+    export AWAKE_ID="$id"   # lets scripts tell they are already wrapped
+    exec "$@"
+    ;;
+  watch)
+    wpid=${1:-}
+    case "$wpid" in ''|*[!0-9]*) echo "usage: awake watch <pid> [id]" >&2; exit 1 ;; esac
+    kill -0 "$wpid" 2>/dev/null || { echo "no such process: $wpid" >&2; exit 1; }
+    id=${2:-watch-$wpid}
+    release "$id"
+    nohup caffeinate -i -w "$wpid" >/dev/null 2>&1 &
+    echo "$! watch $wpid" > "$dir/$id.lock"
+    ;;
+  stop)
+    id=$(lock_id "${1:-}")
+    release "${id:-unknown}"
+    ;;
+  release)
+    case "${1:-}" in
+      --all) release_all ;;
+      "") echo "usage: awake release <id>|--all" >&2; exit 1 ;;
+      *) release "$1" ;;
+    esac
+    ;;
+  status) status ;;
+  *) sed -n '5,15p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+esac
+exit 0

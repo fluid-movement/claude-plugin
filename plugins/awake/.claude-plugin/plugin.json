@@ -1,0 +1,6 @@
+{
+  "name": "awake",
+  "description": "Keeps a Mac awake while Claude Code is working. Does nothing on other systems.",
+  "author": { "name": "fluid-movement" },
+  "repository": "https://github.com/fluid-movement/claude-plugin"
+}
