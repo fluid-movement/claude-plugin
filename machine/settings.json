@@ -12,7 +12,8 @@
     "swift-lsp@claude-plugins-official": true,
     "prep@prep": true,
     "prep-flow@fluid-movement": true,
-    "awake@fluid-movement": true
+    "awake@fluid-movement": true,
+    "toolbox@fluid-movement": true
   },
   "extraKnownMarketplaces": {
     "prep": {

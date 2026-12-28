@@ -1,7 +1,7 @@
 {
   "name": "fluid-movement",
   "owner": { "name": "fluid-movement" },
-  "description": "Claude Code plugins for working with prep, locally and in cloud sessions",
+  "description": "Claude Code skills, rules and hooks, for use locally and in cloud sessions",
   "plugins": [
     {
       "name": "prep-flow",
@@ -12,6 +12,11 @@
       "name": "awake",
       "source": "./plugins/awake",
       "description": "Keeps a Mac awake while Claude Code is working. Does nothing on other systems."
+    },
+    {
+      "name": "toolbox",
+      "source": "./plugins/toolbox",
+      "description": "General skills: obsidian, find-skills and terminal-browser."
     }
   ]
 }

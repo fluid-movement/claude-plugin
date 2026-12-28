@@ -10,6 +10,7 @@ backup="$c/backups/claude-config-$(date +%Y%m%d-%H%M%S)"
 claude plugin marketplace add fluid-movement/claude-plugin
 claude plugin install prep-flow@fluid-movement
 claude plugin install awake@fluid-movement
+claude plugin install toolbox@fluid-movement
 [ -x "$mp/machine/statusline.sh" ] || { echo "marketplace clone not found at $mp" >&2; exit 1; }
 
 mkdir -p "$backup/skills" "$bin"
@@ -22,7 +23,7 @@ jq '(.hooks // {}) as $h
   | .extraKnownMarketplaces["fluid-movement"].autoUpdate = true' "$backup/settings.json" > "$c/settings.json.new"
 mv "$c/settings.json.new" "$c/settings.json"
 
-for f in skills/orchestrate skills/design-iteration skills/shape hooks/awake bin/awake \
+for f in skills/orchestrate skills/design-iteration skills/shape skills/obsidian skills/find-skills skills/terminal-browser hooks/awake bin/awake \
          CLAUDE.md statusline.sh justfile README.md .gitignore .gitattributes .prep .git; do
   if [ -e "$c/$f" ] || [ -L "$c/$f" ]; then
     mkdir -p "$backup/$(dirname "$f")"
