@@ -24,7 +24,10 @@ Name: the dish in lowercase with hyphens and without umlauts, `.json`, e.g. `lin
     {
       "name": "Linsen-Dal",
       "effort": 1,
-      "tags": ["Hauptgericht", "Hülsenfrüchte", "Indisch", "Vegetarisch"],
+      "tags": [
+        { "name": "Hauptgericht", "category": "Art" },
+        { "name": "Indisch", "category": "Küche" }
+      ],
       "notes": "Für 4 Portionen\n\n## Zutaten\n\n- 300g rote Linsen\n\n## Zubereitung\n\n1. Zwiebeln anschwitzen\n\n## Notizen\n\n- Schmeckt am nächsten Tag noch besser"
     }
   ]
@@ -36,7 +39,7 @@ Name: the dish in lowercase with hyphens and without umlauts, `.json`, e.g. `lin
 | `name` | Required. The plain name of the dish, at most 300 characters. The app finds duplicates by name, so keep it the same when you write the file again. |
 | `notes` | The recipe as markdown, see below. At most 20,000 characters. |
 | `effort` | `1` easy, `2` medium, `3` elaborate. |
-| `tags` | Only names from the list below, usually 2-5. |
+| `tags` | Usually 2-5, each with one of the fixed categories, see below. |
 | `urls` | Only for a recipe from a link: a list with that link. Never guess a link. |
 | `external_id` | Only for a recipe from a link: the same link. |
 
@@ -54,18 +57,20 @@ Add no other fields; the app has none for times, servings or pictures.
 
 ## Tags
 
-The tags in the user's app, always in German and spelled exactly like this:
+Tags are always German, whatever language the recipe is in. Write each one with its category: `{ "name": "Indisch", "category": "Küche" }`.
+
+The six categories are fixed; never use another one. The tags are examples of what the user's app already has, not a complete list:
 
 | Category | Tags | When |
 | --- | --- | --- |
-| Art | `Beilage`, `Brot & Teig`, `Dessert`, `Dip & Paste`, `Frühstück`, `Hauptgericht`, `Kuchen & Gebäck`, `Salat`, `Suppe & Eintopf` | always one; two if both fit, e.g. a stew that is a main dish |
-| Hauptzutat | `Ei`, `Fisch`, `Gemüse`, `Grünkohl`, `Hackfleisch`, `Hähnchen`, `Hülsenfrüchte`, `Kartoffeln`, `Käse`, `Lamm`, `Lauch`, `Obst`, `Paprika`, `Pasta`, `Reis`, `Rind`, `Rote Bete`, `Schwein`, `Tomate` | what the dish is built on, usually one |
-| Küche | `Amerikanisch`, `Balkan`, `British`, `Chinesisch`, `Deutsch & Österreichisch`, `Französisch`, `Indisch`, `Italienisch`, `Mexikanisch`, `Spanisch`, `Thailändisch` | the cuisine, only when clear |
+| Art | `Hauptgericht`, `Beilage`, `Suppe & Eintopf`, `Salat`, `Frühstück`, `Dessert`, `Kuchen & Gebäck`, `Brot & Teig`, `Dip & Paste` | always one; two if both fit, e.g. a stew that is a main dish |
+| Hauptzutat | `Gemüse`, `Hülsenfrüchte`, `Pasta`, `Reis`, `Kartoffeln`, `Obst`, `Hähnchen`, `Rind`, `Schwein`, `Lamm`, `Hackfleisch`, `Fisch` | what the dish is built on, usually one |
+| Küche | `Italienisch`, `Deutsch & Österreichisch`, `Französisch`, `Spanisch`, `Indisch`, `Thailändisch`, `Chinesisch`, `Mexikanisch`, `Amerikanisch`, `British`, `Balkan` | the cuisine, only when clear |
 | Ernährung | `Vegetarisch` | when there is no meat or fish in it |
 | Geschmack | `Süß` | for sweet dishes |
 | Planung | `Mit Wartezeit` | when it has to rest, rise, marinate or chill for hours |
 
-Use only these names, whatever language the recipe is in: the app creates a new tag for every name it does not know. If nothing in a category fits, leave that category out. In the file, `tags` is a plain list of names without the category: `["Hauptgericht", "Hülsenfrüchte", "Indisch", "Vegetarisch"]`.
+Use a tag from the table when one fits, spelled exactly like that (`Pasta`, not `Nudeln`). Otherwise add a short, general one of the same kind, e.g. `Griechisch` under Küche or `Tofu` under Hauptzutat. Leave a category out when nothing in it matters for the dish.
 
 ## Recipe links
 
