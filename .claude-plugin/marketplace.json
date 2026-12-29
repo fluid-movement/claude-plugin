@@ -16,7 +16,7 @@
     {
       "name": "toolbox",
       "source": "./plugins/toolbox",
-      "description": "General skills: obsidian, find-skills and terminal-browser."
+      "description": "General skills: meal-recipe, obsidian, find-skills and terminal-browser."
     }
   ]
 }

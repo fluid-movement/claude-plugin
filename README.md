@@ -6,7 +6,7 @@ A Claude Code plugin marketplace (`fluid-movement`), so the same skills and rule
 | --- | --- |
 | `plugins/prep-flow/` | Skills for work tracked with [prep](https://github.com/fluid-movement/prep): `shape` (find the right problem and approach), `design-iteration` (stress-test a plan, then write the issues), `orchestrate` (implement issues through subagents). A SessionStart hook loads `rules.md`, the standing rules on delegation and model routing. |
 | `plugins/awake/` | Hooks that keep a Mac awake while Claude works, through `scripts/awake`. Does nothing on other systems. |
-| `plugins/toolbox/` | General skills: `obsidian` (the vault, through its CLI), and copies of `find-skills` ([vercel-labs/skills](https://github.com/vercel-labs/skills)) and `terminal-browser` ([zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser)), both MIT. The copies do not update with their source; copy the new `SKILL.md` over when it changes. |
+| `plugins/toolbox/` | General skills: `meal-recipe` (recipes as import files for the [meal planning app](https://github.com/fluid-movement/meals); its import format is defined there), `obsidian` (the vault, through its CLI), and copies of `find-skills` ([vercel-labs/skills](https://github.com/vercel-labs/skills)) and `terminal-browser` ([zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser)), both MIT. The copies do not update with their source; copy the new `SKILL.md` over when it changes. |
 | `machine/` | What a plugin cannot carry: a `settings.json` to start from, the status line (needs `jq`) and the one-time migration script. |
 
 The `prep-flow` skills need the `prep` CLI and plugin for tracked work.

@@ -50,5 +50,5 @@ The vault is `sync-vault`. The CLI and the vault exist only on the user's own ma
 - The CLI writes to the user's real, synced vault. Say which notes you created or changed. Ask before deleting, overwriting, or changing many notes.
 - Avoid the commands that change the app itself unless asked: `plugin:*`, `plugins:restrict`, `snippet:*`, `sync on|off`, `restart`, `reload`, `command id=...`, `app:*`.
 - Do not use `open`, `daily` (which opens it), `random` or `tab:open` to read content; they only change what the user sees. Use `read`, `daily:read` and `random:read`.
-- For recipes, the `obsidian-recipe` skill owns the template; use this CLI to save the result.
+- New recipes go to the meal planning app through the `meal-recipe` skill, not into the vault, unless the user asks for a note.
 - Leave no test notes behind. If you create scratch notes, delete them and remove the empty folder.

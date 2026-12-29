@@ -1,6 +1,6 @@
 {
   "name": "toolbox",
-  "description": "General skills: obsidian (work with the vault through its CLI), find-skills (find installable skills) and terminal-browser (a browser in a terminal pane).",
+  "description": "General skills: meal-recipe (recipes as import files for the meal planning app), obsidian (work with the vault through its CLI), find-skills (find installable skills) and terminal-browser (a browser in a terminal pane).",
   "author": { "name": "fluid-movement" },
   "repository": "https://github.com/fluid-movement/claude-plugin"
 }

@@ -1,0 +1,11 @@
+{
+  "format": "meal-inspo",
+  "version": 1,
+  "meals": [
+    {
+      "name": "Linsen-Dal",
+      "effort": 1,
+      "notes": "Für 4 Portionen\n\n## Zutaten\n\n### Dal\n\n- 300g rote Linsen\n- 400ml Kokosmilch\n- 600ml Gemüsebrühe\n- 2 Zwiebeln\n- 3 Knoblauchzehen\n- 20g Ingwer\n- 2 TL Kreuzkümmel\n- 1 TL Kurkuma\n\n### Topping\n\n- 150g Joghurt\n- 1 Bund Koriander\n\n## Zubereitung\n\n### Dal\n\n1. Zwiebeln, Knoblauch und Ingwer hacken und 5 Minuten anschwitzen\n2. Gewürze zugeben und 1 Minute mitrösten\n3. Linsen, Brühe und Kokosmilch zugeben, 20 Minuten köcheln\n\n### Topping\n\n1. Joghurt mit gehacktem Koriander verrühren und auf dem Dal verteilen\n\n## Notizen\n\n- Mit Reis oder Naan servieren\n- **Vegan:** Sojajoghurt nehmen"
+    }
+  ]
+}
