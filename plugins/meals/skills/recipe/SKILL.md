@@ -24,6 +24,7 @@ Name: the dish in lowercase with hyphens and without umlauts, `.json`, e.g. `lin
     {
       "name": "Linsen-Dal",
       "effort": 1,
+      "tags": ["Hauptgericht", "Hülsenfrüchte", "Indisch", "Vegetarisch"],
       "notes": "Für 4 Portionen\n\n## Zutaten\n\n- 300g rote Linsen\n\n## Zubereitung\n\n1. Zwiebeln anschwitzen\n\n## Notizen\n\n- Schmeckt am nächsten Tag noch besser"
     }
   ]
@@ -35,7 +36,7 @@ Name: the dish in lowercase with hyphens and without umlauts, `.json`, e.g. `lin
 | `name` | Required. The plain name of the dish, at most 300 characters. The app finds duplicates by name, so keep it the same when you write the file again. |
 | `notes` | The recipe as markdown, see below. At most 20,000 characters. |
 | `effort` | `1` easy, `2` medium, `3` elaborate. |
-| `tags` | Only names from the list below, 1-4 per recipe. |
+| `tags` | Only names from the list below, usually 2-5. |
 | `urls` | Only for a recipe from a link: a list with that link. Never guess a link. |
 | `external_id` | Only for a recipe from a link: the same link. |
 
@@ -53,13 +54,18 @@ Add no other fields; the app has none for times, servings or pictures.
 
 ## Tags
 
-The user's tags, always in German and spelled exactly like this:
+The tags in the user's app, always in German and spelled exactly like this:
 
-<!-- tags:start -->
-(none yet)
-<!-- tags:end -->
+| Category | Tags | When |
+| --- | --- | --- |
+| Art | `Beilage`, `Brot & Teig`, `Dessert`, `Dip & Paste`, `Frühstück`, `Hauptgericht`, `Kuchen & Gebäck`, `Salat`, `Suppe & Eintopf` | always one; two if both fit, e.g. a stew that is a main dish |
+| Hauptzutat | `Ei`, `Fisch`, `Gemüse`, `Grünkohl`, `Hackfleisch`, `Hähnchen`, `Hülsenfrüchte`, `Kartoffeln`, `Käse`, `Lamm`, `Lauch`, `Obst`, `Paprika`, `Pasta`, `Reis`, `Rind`, `Rote Bete`, `Schwein`, `Tomate` | what the dish is built on, usually one |
+| Küche | `Amerikanisch`, `Balkan`, `British`, `Chinesisch`, `Deutsch & Österreichisch`, `Französisch`, `Indisch`, `Italienisch`, `Mexikanisch`, `Spanisch`, `Thailändisch` | the cuisine, only when clear |
+| Ernährung | `Vegetarisch` | when there is no meat or fish in it |
+| Geschmack | `Süß` | for sweet dishes |
+| Planung | `Mit Wartezeit` | when it has to rest, rise, marinate or chill for hours |
 
-Use only names from this list, whatever language the recipe is in: the app creates a new tag for every name it does not know. Leave `tags` out if the list is empty or nothing fits.
+Use only these names, whatever language the recipe is in: the app creates a new tag for every name it does not know. If nothing in a category fits, leave that category out. In the file, `tags` is a plain list of names without the category: `["Hauptgericht", "Hülsenfrüchte", "Indisch", "Vegetarisch"]`.
 
 ## Recipe links
 
