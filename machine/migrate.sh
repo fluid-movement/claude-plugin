@@ -11,6 +11,7 @@ claude plugin marketplace add fluid-movement/claude-plugin
 claude plugin install prep-flow@fluid-movement
 claude plugin install awake@fluid-movement
 claude plugin install toolbox@fluid-movement
+claude plugin install meals@fluid-movement
 [ -x "$mp/machine/statusline.sh" ] || { echo "marketplace clone not found at $mp" >&2; exit 1; }
 
 mkdir -p "$backup/skills" "$bin"

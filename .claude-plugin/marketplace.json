@@ -16,7 +16,12 @@
     {
       "name": "toolbox",
       "source": "./plugins/toolbox",
-      "description": "General skills: meal-recipe, obsidian, find-skills and terminal-browser."
+      "description": "General skills: obsidian, find-skills and terminal-browser."
+    },
+    {
+      "name": "meals",
+      "source": "./plugins/meals",
+      "description": "Gives every recipe as a file that can be imported into the meal planning app (meal-inspo)."
     }
   ]
 }

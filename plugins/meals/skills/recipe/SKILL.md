@@ -1,6 +1,6 @@
 ---
-name: meal-recipe
-description: "Use this skill whenever the user asks for a cooking recipe, requests instructions for making a dish, asks \"how do I make X\", or shares a link to a recipe. In addition to answering conversationally, always produce a JSON file that the user can import into their meal planning app (meal-inspo). Trigger even for casual recipe requests like \"give me a recipe for...\", \"how do I cook...\", \"what's a good recipe for...\", or \"I want to make...\"."
+name: recipe
+description: "Use this skill whenever the user asks for a cooking recipe, requests instructions for making a dish, asks \"how do I make X\", or sends a link to a recipe page, even a bare link with no other words. In addition to answering conversationally, always produce a JSON file that the user can import into their meal planning app (meal-inspo). Trigger even for casual recipe requests like \"give me a recipe for...\", \"how do I cook...\", \"what's a good recipe for...\", or \"I want to make...\"."
 ---
 
 # Recipe for the meal planning app

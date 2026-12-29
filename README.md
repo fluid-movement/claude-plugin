@@ -6,7 +6,8 @@ A Claude Code plugin marketplace (`fluid-movement`), so the same skills and rule
 | --- | --- |
 | `plugins/prep-flow/` | Skills for work tracked with [prep](https://github.com/fluid-movement/prep): `shape` (find the right problem and approach), `design-iteration` (stress-test a plan, then write the issues), `orchestrate` (implement issues through subagents). A SessionStart hook loads `rules.md`, the standing rules on delegation and model routing. |
 | `plugins/awake/` | Hooks that keep a Mac awake while Claude works, through `scripts/awake`. Does nothing on other systems. |
-| `plugins/toolbox/` | General skills: `meal-recipe` (recipes as import files for the [meal planning app](https://github.com/fluid-movement/meals); its import format is defined there), `obsidian` (the vault, through its CLI), and copies of `find-skills` ([vercel-labs/skills](https://github.com/vercel-labs/skills)) and `terminal-browser` ([zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser)), both MIT. The copies do not update with their source; copy the new `SKILL.md` over when it changes. |
+| `plugins/toolbox/` | General skills: `obsidian` (the vault, through its CLI), and copies of `find-skills` ([vercel-labs/skills](https://github.com/vercel-labs/skills)) and `terminal-browser` ([zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser)), both MIT. The copies do not update with their source; copy the new `SKILL.md` over when it changes. |
+| `plugins/meals/` | The `recipe` skill: gives every recipe as an import file for the [meal planning app](https://github.com/fluid-movement/meals), which defines the format. |
 | `machine/` | What a plugin cannot carry: a `settings.json` to start from, the status line (needs `jq`) and the one-time migration script. |
 
 The `prep-flow` skills need the `prep` CLI and plugin for tracked work.
@@ -17,6 +18,7 @@ The `prep-flow` skills need the `prep` CLI and plugin for tracked work.
 claude plugin marketplace add fluid-movement/claude-plugin
 claude plugin install prep-flow@fluid-movement
 claude plugin install toolbox@fluid-movement
+claude plugin install meals@fluid-movement
 claude plugin install awake@fluid-movement      # Mac only
 ```
 
@@ -26,7 +28,7 @@ claude plugin install awake@fluid-movement      # Mac only
 
 ## Cloud sessions
 
-Cloud sessions do not read `~/.claude`. At [claude.ai/customize/plugins](https://claude.ai/customize/plugins), choose **Add > Add marketplace**, enter `fluid-movement/claude-plugin`, install `prep-flow` and `toolbox`, and turn on **Sync automatically**. New sessions in every environment then get them. They also sync to local Claude Code, where the locally installed copy wins.
+Cloud sessions do not read `~/.claude`. At [claude.ai/customize/plugins](https://claude.ai/customize/plugins), choose **Add > Add marketplace**, enter `fluid-movement/claude-plugin`, install `prep-flow`, `toolbox` and `meals`, and turn on **Sync automatically**. New sessions in every environment then get them. They also sync to local Claude Code, where the locally installed copy wins.
 
 ## Changing things
 

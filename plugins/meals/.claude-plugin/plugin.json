@@ -1,0 +1,6 @@
+{
+  "name": "meals",
+  "description": "Gives every recipe as a file that can be imported into the meal planning app (meal-inspo).",
+  "author": { "name": "fluid-movement" },
+  "repository": "https://github.com/fluid-movement/claude-plugin"
+}

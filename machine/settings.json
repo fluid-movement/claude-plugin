@@ -13,7 +13,8 @@
     "prep@prep": true,
     "prep-flow@fluid-movement": true,
     "awake@fluid-movement": true,
-    "toolbox@fluid-movement": true
+    "toolbox@fluid-movement": true,
+    "meals@fluid-movement": true
   },
   "extraKnownMarketplaces": {
     "prep": {
